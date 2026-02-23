@@ -1,0 +1,99 @@
+@model FamWebProject.Models.Category
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="bi bi-plus-circle me-2"></i>Create New Category</h3>
+                </div>
+                <div class="card-body p-4">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+                        
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="Name" class="form-label fw-bold">
+                                    <i class="bi bi-tag me-1"></i>Category Name
+                                </label>
+                                <input asp-for="Name" class="form-control form-control-lg" placeholder="Enter category name" />
+                                <span asp-validation-for="Name" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="IconClass" class="form-label fw-bold">
+                                    <i class="bi bi-emoji-smile me-1"></i>Icon Class
+                                </label>
+                                <input asp-for="IconClass" class="form-control form-control-lg" placeholder="bi bi-folder" />
+                                <span asp-validation-for="IconClass" class="text-danger"></span>
+                                <div class="form-text">Bootstrap Icons class (e.g., bi bi-laptop)</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label fw-bold">
+                                <i class="bi bi-card-text me-1"></i>Description
+                            </label>
+                            <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter category description"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                        
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="Color" class="form-label fw-bold">
+                                    <i class="bi bi-palette me-1"></i>Theme Color
+                                </label>
+                                <select asp-for="Color" class="form-select form-select-lg">
+                                    <option value="primary">Primary (Blue)</option>
+                                    <option value="success">Success (Green)</option>
+                                    <option value="info">Info (Cyan)</option>
+                                    <option value="warning">Warning (Orange)</option>
+                                    <option value="danger">Danger (Red)</option>
+                                    <option value="secondary">Secondary (Gray)</option>
+                                </select>
+                                <span asp-validation-for="Color" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label asp-for="ProductCount" class="form-label fw-bold">
+                                    <i class="bi bi-box-seam me-1"></i>Product Count
+                                </label>
+                                <input asp-for="ProductCount" class="form-control form-control-lg" placeholder="0" />
+                                <span asp-validation-for="ProductCount" class="text-danger"></span>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <label class="form-label fw-bold d-block">
+                                    <i class="bi bi-toggle-on me-1"></i>Status
+                                </label>
+                                <div class="form-check form-switch mt-3">
+                                    <input asp-for="IsActive" class="form-check-input" role="switch" style="width: 3em; height: 1.5em;">
+                                    <label asp-for="IsActive" class="form-check-label">Active Category</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <hr>
+                        
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-action="Index" class="btn btn-secondary btn-lg px-4">
+                                <i class="bi bi-x-circle me-2"></i>Cancel
+                            </a>
+                            <button type="submit" class="btn btn-primary btn-lg px-4">
+                                <i class="bi bi-check-circle me-2"></i>Create Category
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,82 @@
+@model FamWebProject.Models.Category
+
+@{
+    ViewData["Title"] = "Category Details";
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Categories</a></li>
+            <li class="breadcrumb-item active">@Model.Name</li>
+        </ol>
+    </nav>
+
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-@Model.Color">
+                <div class="card-header bg-@Model.Color text-white">
+                    <div class="d-flex align-items-center">
+                        <i class="@Model.IconClass fs-1 me-3"></i>
+                        <div>
+                            <h2 class="mb-0">@Model.Name</h2>
+                            @if (Model.IsActive)
+                            {
+                                <span class="badge bg-success mt-2"><i class="bi bi-check-circle me-1"></i>Active</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary mt-2"><i class="bi bi-x-circle me-1"></i>Inactive</span>
+                            }
+                        </div>
+                    </div>
+                </div>
+                <div class="card-body p-4">
+                    <div class="mb-4">
+                        <h5 class="text-muted mb-2">Description</h5>
+                        <p class="lead">@Model.Description</p>
+                    </div>
+                    
+                    <hr>
+                    
+                    <dl class="row">
+                        <dt class="col-sm-4">
+                            <i class="bi bi-box-seam-fill me-2 text-@Model.Color"></i>Products
+                        </dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-@Model.Color fs-6">@Model.ProductCount products</span>
+                        </dd>
+                        
+                        <dt class="col-sm-4">
+                            <i class="bi bi-palette-fill me-2 text-@Model.Color"></i>Theme Color
+                        </dt>
+                        <dd class="col-sm-8">
+                            <span class="badge bg-@Model.Color text-capitalize">@Model.Color</span>
+                        </dd>
+                        
+                        <dt class="col-sm-4">
+                            <i class="bi bi-tag-fill me-2 text-@Model.Color"></i>Icon
+                        </dt>
+                        <dd class="col-sm-8">
+                            <i class="@Model.IconClass fs-4 text-@Model.Color"></i>
+                            <span class="text-muted ms-2">@Model.IconClass</span>
+                        </dd>
+                        
+                        <dt class="col-sm-4">
+                            <i class="bi bi-calendar-fill me-2 text-@Model.Color"></i>Created Date
+                        </dt>
+                        <dd class="col-sm-8">@Model.CreatedDate.ToString("MMMM dd, yyyy")</dd>
+                    </dl>
+                    
+                    <hr>
+                    
+                    <div class="d-grid">
+                        <a asp-action="Index" class="btn btn-outline-secondary btn-lg">
+                            <i class="bi bi-arrow-left me-2"></i>Back to Categories
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
